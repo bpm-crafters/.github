@@ -52,6 +52,12 @@ The README has a `## Compatibility` table whose first row must be the release be
 - Also update any badge in the README header that carries the engine version (e.g. `Compatible with Operaton 2.1.3`).
 Show the proposed row to the user and let them correct it before continuing; a wrong table is published with the release tag.
 
+If `.github/scripts/check-compatibility-table.sh` exists, run it once the row is final:
+```
+.github/scripts/check-compatibility-table.sh
+```
+It must exit 0 before you continue. `master.yml` runs the same check and stops the release if it fails. It also reports older releases without a row: add those rows too, with the versions from the POMs at that release tag.
+
 ## 4. Local sanity build (no deploy)
 ```
 ./mvnw clean verify -B -ntp -T4
